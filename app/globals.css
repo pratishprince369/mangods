@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS VARIABLES ─────────────────────────────────────────── */
+:root {
+  --bg-deep: #0A0500;
+  --bg-section: #140A00;
+  --bg-card: #1E0F00;
+  --amber: #C97B1A;
+  --amber-light: #F0A830;
+  --saffron: #FFD166;
+  --cream: #FFF8E7;
+  --cream-muted: #C8A87A;
+  --gradient-hero: linear-gradient(180deg, #0A0500 0%, #140A00 50%, #0A0500 100%);
+  --gradient-gold: linear-gradient(135deg, #C97B1A 0%, #F0A830 50%, #C97B1A 100%);
+  --gradient-text: linear-gradient(135deg, #FFF8E7 0%, #C97B1A 40%, #F0A830 100%);
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* ─── RESETS ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--font-inter);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── CUSTOM CURSOR ──────────────────────────────────────────── */
+.cursor-inner {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-outer {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.cursor-outer.cursor-hover {
+  width: 48px;
+  height: 48px;
+}
+
+/* ─── SCROLL PROGRESS BAR ────────────────────────────────────── */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-light));
+  z-index: 9997;
+  pointer-events: none;
+  width: 0%;
+}
+
+/* ─── GRAIN TEXTURE ──────────────────────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9996;
+  opacity: 0.04;
+}
+
+/* ─── CANVAS SECTION ─────────────────────────────────────────── */
+.canvas-section {
+  position: relative;
+  height: 500vh;
+}
+
+.canvas-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+/* Amber glow BEHIND canvas */
+.canvas-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(201, 123, 26, 0.07) 0%,
+    transparent 70%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+canvas#scroll-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-deep);
+  z-index: 1;
+}
+
+/* ─── LOADING SCREEN ─────────────────────────────────────────── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  z-index: 10000;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ─── CTA BUTTON ─────────────────────────────────────────────── */
+.btn-amber {
+  display: inline-block;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bg-deep);
+  background: linear-gradient(135deg, var(--amber), var(--amber-light));
+  padding: 18px 52px;
+  border-radius: 0;
+  border: none;
+  cursor: none;
+  box-shadow: 0 0 50px rgba(201, 123, 26, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-amber:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 70px rgba(201, 123, 26, 0.65);
+}
+
+/* ─── TYPOGRAPHY HELPERS ─────────────────────────────────────── */
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+
+.gradient-text-cream-amber {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--amber) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-amber-cream {
+  background: linear-gradient(135deg, var(--amber) 0%, var(--amber-light) 50%, var(--cream) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── MOBILE ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cursor-inner,
+  .cursor-outer {
+    display: none;
+  }
+
+  html {
+    cursor: auto;
+  }
+}
